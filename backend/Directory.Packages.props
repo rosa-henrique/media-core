@@ -6,11 +6,13 @@
 
   <ItemGroup>
     <PackageVersion Include="Aspire.ClickHouse.Driver" Version="13.5.3" />
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
     <PackageVersion Include="Aspire.Hosting.ClickHouse" Version="13.5.3" />
-    <PackageVersion Include="Aspire.Hosting.Kafka" Version="13.6.5" />
-    <PackageVersion Include="Aspire.Hosting.Seq" Version="13.6.5" />
-    <PackageVersion Include="Aspire.Hosting.SqlServer" Version="13.6.5" />
-    <PackageVersion Include="Aspire.Seq" Version="13.6.5" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Kafka" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Seq" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.SqlServer" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Seq" Version="17.0.1" />
     <PackageVersion Include="ClickHouse.Driver" Version="1.7.0" />
     <PackageVersion Include="Confluent.Kafka" Version="2.16.0" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />

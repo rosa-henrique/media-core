@@ -16,7 +16,7 @@ var seq = builder.AddSeq("seq")
     .WithLifetime(ContainerLifetime.Persistent)
     .WithEnvironment("ACCEPT_EULA", "Y");
 
-builder.AddProject<Projects.MediaCore_Admin_Api>("admin-api")
+builder.AddDotnetProject("admin-api", "../MediaCore.Admin.Api/MediaCore.Admin.Api.csproj")
     .WithReference(database)
     .WithReference(kafka)
     .WithReference(analyticsDatabase)
@@ -26,7 +26,7 @@ builder.AddProject<Projects.MediaCore_Admin_Api>("admin-api")
     .WaitFor(analyticsDatabase)
     .WaitFor(seq);
 
-builder.AddProject<Projects.MediaCore_Content_Api>("content-api")
+builder.AddDotnetProject("content-api", "../MediaCore.Content.Api/MediaCore.Content.Api.csproj")
     .WithReference(database)
     .WithReference(kafka)
     .WithReference(analyticsDatabase)
@@ -36,7 +36,7 @@ builder.AddProject<Projects.MediaCore_Content_Api>("content-api")
     .WaitFor(analyticsDatabase)
     .WaitFor(seq);
 
-builder.AddProject<Projects.MediaCore_Worker>("worker")
+builder.AddDotnetProject("worker", "../MediaCore.Worker/MediaCore.Worker.csproj")
     .WithReference(database)
     .WithReference(kafka)
     .WithReference(analyticsDatabase)
