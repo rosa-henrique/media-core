@@ -8,4 +8,4 @@ builder.AddSeqEndpoint("seq");
 var app = builder.Build();
 app.MapDefaultEndpoints();
 
-app.Run();
+await app.RunAsync().ConfigureAwait(false);

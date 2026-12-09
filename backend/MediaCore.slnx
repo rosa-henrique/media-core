@@ -1,0 +1,28 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/Hosts/">
+    <Project Path="src/MediaCore.AppHost/MediaCore.AppHost.csproj" />
+    <Project Path="src/MediaCore.Admin.Api/MediaCore.Admin.Api.csproj" />
+    <Project Path="src/MediaCore.Content.Api/MediaCore.Content.Api.csproj" />
+    <Project Path="src/MediaCore.Worker/MediaCore.Worker.csproj" />
+  </Folder>
+  <Folder Name="/Core/">
+    <Project Path="src/MediaCore.Domain/MediaCore.Domain.csproj" />
+    <Project Path="src/MediaCore.Application/MediaCore.Application.csproj" />
+    <Project Path="src/MediaCore.Contracts/MediaCore.Contracts.csproj" />
+    <Project Path="src/MediaCore.Errors/MediaCore.Errors.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="src/MediaCore.Infrastructure/MediaCore.Infrastructure.csproj" />
+    <Project Path="src/MediaCore.ServiceDefaults/MediaCore.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/MediaCore.UnitTests/MediaCore.UnitTests.csproj" />
+    <Project Path="tests/MediaCore.IntegrationTests/MediaCore.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

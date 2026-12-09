@@ -1,2 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\MediaCore.Errors\MediaCore.Errors.csproj" />
+  </ItemGroup>
 </Project>

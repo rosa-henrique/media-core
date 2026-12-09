@@ -11,6 +11,7 @@
     <PackageReference Include="xunit.runner.visualstudio" />
     <ProjectReference Include="../../src/MediaCore.Application/MediaCore.Application.csproj" />
     <ProjectReference Include="../../src/MediaCore.Domain/MediaCore.Domain.csproj" />
+    <ProjectReference Include="../../src/MediaCore.Errors/MediaCore.Errors.csproj" />
   </ItemGroup>
 
   <ItemGroup>

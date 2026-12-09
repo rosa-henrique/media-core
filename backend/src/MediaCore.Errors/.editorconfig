@@ -1,0 +1,3 @@
+[*.cs]
+# "Error" is the domain term for this library; the VB-keyword concern does not apply.
+dotnet_diagnostic.CA1716.severity = none

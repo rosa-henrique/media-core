@@ -46,4 +46,4 @@ builder.AddDotnetProject("worker", "../MediaCore.Worker/MediaCore.Worker.csproj"
     .WaitFor(analyticsDatabase)
     .WaitFor(seq);
 
-builder.Build().Run();
+await builder.Build().RunAsync().ConfigureAwait(false);

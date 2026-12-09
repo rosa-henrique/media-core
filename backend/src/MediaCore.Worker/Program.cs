@@ -6,4 +6,4 @@ builder.AddInfrastructure();
 builder.AddSeqEndpoint("seq");
 
 var host = builder.Build();
-host.Run();
+await host.RunAsync().ConfigureAwait(false);
