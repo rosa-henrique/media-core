@@ -12,12 +12,14 @@
     <PackageVersion Include="Aspire.Hosting.Kafka" Version="17.0.1" />
     <PackageVersion Include="Aspire.Hosting.Seq" Version="17.0.1" />
     <PackageVersion Include="Aspire.Hosting.SqlServer" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Microsoft.EntityFrameworkCore.SqlServer" Version="17.0.1" />
     <PackageVersion Include="Aspire.Seq" Version="17.0.1" />
     <PackageVersion Include="ClickHouse.Driver" Version="1.7.0" />
     <PackageVersion Include="Confluent.Kafka" Version="2.16.0" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="MessagePack" Version="2.5.307" />
     <PackageVersion Include="Meziantou.Analyzer" Version="3.0.344" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.1.0" />

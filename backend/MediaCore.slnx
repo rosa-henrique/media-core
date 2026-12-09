@@ -7,6 +7,7 @@
   </Folder>
   <Folder Name="/Hosts/">
     <Project Path="src/MediaCore.AppHost/MediaCore.AppHost.csproj" />
+    <Project Path="src/MediaCore.DatabaseMigrator/MediaCore.DatabaseMigrator.csproj" />
     <Project Path="src/MediaCore.Admin.Api/MediaCore.Admin.Api.csproj" />
     <Project Path="src/MediaCore.Content.Api/MediaCore.Content.Api.csproj" />
     <Project Path="src/MediaCore.Worker/MediaCore.Worker.csproj" />

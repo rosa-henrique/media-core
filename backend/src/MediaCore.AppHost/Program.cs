@@ -16,34 +16,46 @@ var seq = builder.AddSeq("seq")
     .WithLifetime(ContainerLifetime.Persistent)
     .WithEnvironment("ACCEPT_EULA", "Y");
 
+var databaseMigrator = builder.AddDotnetProject(
+        "database-migrator",
+        "../MediaCore.DatabaseMigrator/MediaCore.DatabaseMigrator.csproj")
+    .WithReference(database)
+    .WaitFor(database);
+
 builder.AddDotnetProject("admin-api", "../MediaCore.Admin.Api/MediaCore.Admin.Api.csproj")
     .WithReference(database)
     .WithReference(kafka)
     .WithReference(analyticsDatabase)
     .WithReference(seq)
+    .WithReference(databaseMigrator)
     .WaitFor(database)
     .WaitFor(kafka)
     .WaitFor(analyticsDatabase)
-    .WaitFor(seq);
+    .WaitFor(seq)
+    .WaitForCompletion(databaseMigrator);
 
 builder.AddDotnetProject("content-api", "../MediaCore.Content.Api/MediaCore.Content.Api.csproj")
     .WithReference(database)
     .WithReference(kafka)
     .WithReference(analyticsDatabase)
     .WithReference(seq)
+    .WithReference(databaseMigrator)
     .WaitFor(database)
     .WaitFor(kafka)
     .WaitFor(analyticsDatabase)
-    .WaitFor(seq);
+    .WaitFor(seq)
+    .WaitForCompletion(databaseMigrator);
 
 builder.AddDotnetProject("worker", "../MediaCore.Worker/MediaCore.Worker.csproj")
     .WithReference(database)
     .WithReference(kafka)
     .WithReference(analyticsDatabase)
     .WithReference(seq)
+    .WithReference(databaseMigrator)
     .WaitFor(database)
     .WaitFor(kafka)
     .WaitFor(analyticsDatabase)
-    .WaitFor(seq);
+    .WaitFor(seq)
+    .WaitForCompletion(databaseMigrator);
 
 await builder.Build().RunAsync().ConfigureAwait(false);

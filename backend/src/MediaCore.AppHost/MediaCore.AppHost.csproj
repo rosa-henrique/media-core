@@ -13,6 +13,7 @@
     <PackageReference Include="Aspire.Hosting.SqlServer" />
     <ProjectReference Include="../MediaCore.Admin.Api/MediaCore.Admin.Api.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="../MediaCore.Content.Api/MediaCore.Content.Api.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../MediaCore.DatabaseMigrator/MediaCore.DatabaseMigrator.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="../MediaCore.Worker/MediaCore.Worker.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
 </Project>
