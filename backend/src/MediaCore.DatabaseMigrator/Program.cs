@@ -4,7 +4,9 @@ using MediaCore.Infrastructure;
 var builder = Host.CreateApplicationBuilder(args);
 
 builder.AddServiceDefaults();
-builder.AddMediaCoreDbContext();
+builder.AddDatabaseContexts();
+builder.AddAnalyticsDatabase();
+builder.Services.AddSingleton<ClickHouseSchemaInitializer>();
 builder.Services.AddHostedService<Worker>();
 
 var host = builder.Build();

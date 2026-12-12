@@ -11,6 +11,7 @@
     <PackageReference Include="xunit.runner.visualstudio" />
     <ProjectReference Include="../../src/MediaCore.Admin.Api/MediaCore.Admin.Api.csproj" />
     <ProjectReference Include="../../src/MediaCore.Content.Api/MediaCore.Content.Api.csproj" />
+    <ProjectReference Include="../../src/MediaCore.DatabaseMigrator/MediaCore.DatabaseMigrator.csproj" />
     <ProjectReference Include="../../src/MediaCore.Infrastructure/MediaCore.Infrastructure.csproj" />
   </ItemGroup>
 

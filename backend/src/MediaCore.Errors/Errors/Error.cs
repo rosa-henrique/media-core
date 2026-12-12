@@ -22,4 +22,10 @@ public readonly record struct Error
         string description = "Ocorreu uma falha",
         IDictionary<string, object>? metadata = null) =>
         new(code, description, ErrorType.Failure, metadata);
+
+    public static Error Validation(
+        string code = "Error.Validation",
+        string description = "Ocorreu um erro de validação",
+        IDictionary<string, object>? metadata = null) =>
+        new(code, description, ErrorType.Validation, metadata);
 }

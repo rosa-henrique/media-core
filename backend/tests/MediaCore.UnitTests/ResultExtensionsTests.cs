@@ -5,6 +5,39 @@ namespace MediaCore.UnitTests;
 public sealed class ResultExtensionsTests
 {
     [Fact]
+    public void InferredValueAndImplicitErrorResolveToTheirRespectiveBranches()
+    {
+        Result<int> success = 42;
+        var error = Error.Validation("test.invalid", "Invalid");
+        Result<int> failure = error;
+
+        Assert.Equal(42, success.Resolve(value => value, _ => -1));
+        Assert.Equal(error, failure.Resolve(_ => default, errors => Assert.Single(errors)));
+    }
+
+    [Fact]
+    public void InferredErrorListValueRemainsSuccess()
+    {
+        IReadOnlyList<Error> errors = [Error.Failure()];
+        Result<IReadOnlyList<Error>> result = ResultValue.From(errors);
+        Result<IReadOnlyList<Error>> implicitResult = errors;
+
+        Assert.True(result.Resolve(_ => true, _ => false));
+        Assert.True(implicitResult.Resolve(_ => false, _ => true));
+    }
+
+    [Fact]
+    public void ErrorCanBeAnExplicitSuccessOrFailure()
+    {
+        var error = Error.Failure();
+        Result<Error> success = ResultValue.From(error);
+        var failure = Result<Error>.Failure(error);
+
+        Assert.True(success.Resolve(_ => true, _ => false));
+        Assert.True(failure.Resolve(_ => false, _ => true));
+    }
+
+    [Fact]
     public void ResolveInvokesSuccessHandlerWithValue()
     {
         var result = Result<int>.Success(42);

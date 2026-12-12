@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <PackageReference Include="MediatR" />
     <ProjectReference Include="../MediaCore.Contracts/MediaCore.Contracts.csproj" />
     <ProjectReference Include="../MediaCore.Domain/MediaCore.Domain.csproj" />
     <ProjectReference Include="..\MediaCore.Errors\MediaCore.Errors.csproj" />

@@ -4,7 +4,8 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 var sqlServer = builder.AddSqlServer("sqlserver")
     .WithLifetime(ContainerLifetime.Persistent);
-var database = sqlServer.AddDatabase("mediacore");
+var contentDatabase = sqlServer.AddDatabase("contentdb", "mediacore_content");
+var managementDatabase = sqlServer.AddDatabase("managementdb", "mediacore_management");
 var kafka = builder.AddKafka("kafka")
     .WithLifetime(ContainerLifetime.Persistent);
 var clickhouse = builder.AddClickHouse("clickhouse")
@@ -19,40 +20,50 @@ var seq = builder.AddSeq("seq")
 var databaseMigrator = builder.AddDotnetProject(
         "database-migrator",
         "../MediaCore.DatabaseMigrator/MediaCore.DatabaseMigrator.csproj")
-    .WithReference(database)
-    .WaitFor(database);
+    .WithReference(contentDatabase)
+    .WithReference(managementDatabase)
+    .WithReference(analyticsDatabase)
+    .WaitFor(contentDatabase)
+    .WaitFor(managementDatabase)
+    .WaitFor(analyticsDatabase);
 
 builder.AddDotnetProject("admin-api", "../MediaCore.Admin.Api/MediaCore.Admin.Api.csproj")
-    .WithReference(database)
+    .WithReference(contentDatabase)
+    .WithReference(managementDatabase)
     .WithReference(kafka)
     .WithReference(analyticsDatabase)
     .WithReference(seq)
     .WithReference(databaseMigrator)
-    .WaitFor(database)
+    .WaitFor(contentDatabase)
+    .WaitFor(managementDatabase)
     .WaitFor(kafka)
     .WaitFor(analyticsDatabase)
     .WaitFor(seq)
     .WaitForCompletion(databaseMigrator);
 
 builder.AddDotnetProject("content-api", "../MediaCore.Content.Api/MediaCore.Content.Api.csproj")
-    .WithReference(database)
+    .WithReference(contentDatabase)
+    .WithReference(managementDatabase)
     .WithReference(kafka)
     .WithReference(analyticsDatabase)
     .WithReference(seq)
     .WithReference(databaseMigrator)
-    .WaitFor(database)
+    .WaitFor(contentDatabase)
+    .WaitFor(managementDatabase)
     .WaitFor(kafka)
     .WaitFor(analyticsDatabase)
     .WaitFor(seq)
     .WaitForCompletion(databaseMigrator);
 
 builder.AddDotnetProject("worker", "../MediaCore.Worker/MediaCore.Worker.csproj")
-    .WithReference(database)
+    .WithReference(contentDatabase)
+    .WithReference(managementDatabase)
     .WithReference(kafka)
     .WithReference(analyticsDatabase)
     .WithReference(seq)
     .WithReference(databaseMigrator)
-    .WaitFor(database)
+    .WaitFor(contentDatabase)
+    .WaitFor(managementDatabase)
     .WaitFor(kafka)
     .WaitFor(analyticsDatabase)
     .WaitFor(seq)
